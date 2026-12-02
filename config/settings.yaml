@@ -1,0 +1,116 @@
+supervisor:
+  max_iterations: 5
+  routing:
+    security_keywords:
+      - "auth"
+      - "password"
+      - "token"
+      - "secret"
+      - "key"
+      - "sql"
+      - "query"
+      - "xss"
+      - "csrf"
+      - "injection"
+      - "encrypt"
+      - "decrypt"
+      - "hash"
+      - "certificate"
+      - "permission"
+      - "role"
+      - "admin"
+      - "oauth"
+      - "jwt"
+      - "session"
+      - "cookie"
+    style_keywords:
+      - "format"
+      - "lint"
+      - "naming"
+      - "import"
+      - "type"
+      - "docstring"
+      - "comment"
+      - "whitespace"
+      - "indentation"
+      - "line length"
+      - "convention"
+      - "style"
+      - "pep8"
+      - "ruff"
+      - "black"
+      - "isort"
+    logic_keywords:
+      - "bug"
+      - "fix"
+      - "edge"
+      - "null"
+      - "none"
+      - "exception"
+      - "error"
+      - "test"
+      - "coverage"
+      - "loop"
+      - "index"
+      - "bound"
+      - "race"
+      - "concurrent"
+      - "async"
+      - "await"
+      - "timeout"
+      - "retry"
+      - "validation"
+      - "assert"
+
+agents:
+  security:
+    severity_threshold: "high"
+    cwe_categories:
+      - "CWE-79"
+      - "CWE-89"
+      - "CWE-798"
+      - "CWE-200"
+      - "CWE-352"
+      - "CWE-22"
+      - "CWE-502"
+      - "CWE-78"
+    tools:
+      - "bandit"
+      - "semgrep"
+  
+  style:
+    tools:
+      - "ruff"
+      - "black"
+      - "isort"
+    custom_rules_file: "config/project_conventions.md"
+    max_line_length: 100
+  
+  logic:
+    type_check: true
+    suggest_tests: true
+    tools:
+      - "mypy"
+      - "pytest"
+
+rag:
+  embedding_model: "BAAI/bge-small-en-v1.5"
+  bm25_weight: 0.4
+  dense_weight: 0.6
+  rerank_top_k: 10
+  collection: "codebase"
+  chunk_size: 500
+  chunk_overlap: 50
+
+hitl:
+  enabled: true
+  approvers:
+    - "@security-team"
+    - "@tech-leads"
+  timeout_hours: 24
+  severity_trigger: ["high", "critical"]
+
+evaluation:
+  eval_sets_dir: "eval/eval_sets"
+  target_fp_rate: 0.15
+  target_fn_rate: 0.10
